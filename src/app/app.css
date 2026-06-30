@@ -1,0 +1,121 @@
+.weather-container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+header h1 {
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+header p {
+  color: #94a3b8;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+input {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--primary-color);
+}
+
+button {
+  padding: 12px 24px;
+  background-color: var(--primary-color);
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #0ea5e9;
+}
+
+.loading, .error {
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.loading {
+  background-color: rgba(56, 189, 248, 0.1);
+  color: var(--primary-color);
+}
+
+.error {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.weather-card {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border-radius: 12px;
+  padding: 30px;
+  border: 1px solid var(--border-color);
+}
+
+.current-weather h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.temp {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin: 10px 0;
+}
+
+.condition {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  margin-bottom: 30px;
+}
+
+.details {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.detail-item span {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.detail-item strong {
+  font-size: 1.1rem;
+}

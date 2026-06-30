@@ -1,0 +1,51 @@
+<div class="weather-container">
+  <header>
+    <h1>Angular Weather API</h1>
+    <p>Real-time weather data using HttpClient & Observables</p>
+  </header>
+
+  <div class="search-box">
+    <input 
+      type="text" 
+      [(ngModel)]="cityQuery" 
+      (keyup.enter)="searchWeather()"
+      placeholder="Enter city name (e.g., Paris, Tokyo)"
+    />
+    <button (click)="searchWeather()">Search</button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">Loading weather data...</div>
+  }
+
+  @if (errorMessage()) {
+    <div class="error">{{ errorMessage() }}</div>
+  }
+
+  @if (weatherData() && !isLoading()) {
+    <div class="weather-card">
+      <div class="current-weather">
+        <h2>{{ weatherData().nearest_area[0].areaName[0].value }}, {{ weatherData().nearest_area[0].country[0].value }}</h2>
+        <div class="temp">
+          {{ weatherData().current_condition[0].temp_C }}°C
+        </div>
+        <p class="condition">{{ weatherData().current_condition[0].weatherDesc[0].value }}</p>
+      </div>
+
+      <div class="details">
+        <div class="detail-item">
+          <span>Humidity</span>
+          <strong>{{ weatherData().current_condition[0].humidity }}%</strong>
+        </div>
+        <div class="detail-item">
+          <span>Wind</span>
+          <strong>{{ weatherData().current_condition[0].windspeedKmph }} km/h</strong>
+        </div>
+        <div class="detail-item">
+          <span>Feels Like</span>
+          <strong>{{ weatherData().current_condition[0].FeelsLikeC }}°C</strong>
+        </div>
+      </div>
+    </div>
+  }
+</div>
